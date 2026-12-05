@@ -1,23 +1,202 @@
+
 <!DOCTYPE html>
-
 <html lang="fr">
-
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta name="theme-color" content="#10152b">
   <title>NOVA AVENUE</title>
-
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: white;
+      background: #10152b;
+      text-align: center;
+    }
+    header {
+      padding: 22px 16px;
+      background: #171f3d;
+      border-bottom: 2px solid #e5b83f;
+    }
+    .logo {
+      color: #f2c653;
+      font-size: 27px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    select {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 0;
+    }
+    main { padding: 35px 18px; }
+    h1 {
+      color: #f2c653;
+      font-size: 32px;
+    }
+    .intro {
+      color: #d5d9e8;
+      line-height: 1.7;
+      font-size: 17px;
+    }
+    .button {
+      display: inline-block;
+      margin: 12px 5px;
+      padding: 14px 23px;
+      background: #e5b83f;
+      color: #10152b;
+      border-radius: 9px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      max-width: 600px;
+      margin: 30px auto;
+    }
+    .feature {
+      background: #1b2548;
+      padding: 22px 10px;
+      border-radius: 12px;
+      border: 1px solid #34436e;
+    }
+    .feature span {
+      display: block;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+    .feature h3 { color: #f2c653; }
+    .notice {
+      color: #c4cbe0;
+      font-size: 14px;
+      margin-top: 30px;
+    }
+    footer {
+      padding: 22px;
+      background: #171f3d;
+      color: #aeb7d1;
+      font-size: 13px;
+    }
+    @media (max-width: 380px) {
+      h1 { font-size: 26px; }
+      .features { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-
 <body>
+  <header>
+    <div class="logo">NOVA AVENUE</div>
+    <select id="language" onchange="changeLanguage()">
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+      <option value="pt">Português</option>
+      <option value="ar">العربية</option>
+    </select>
+  </header>
 
-  <h1>Bienvenue sur NOVA AVENUE</h1>
+  <main>
+    <h1 id="title">Bienvenue sur NOVA AVENUE</h1>
+    <p class="intro" id="intro">
+      Jouez, accomplissez des missions et découvrez
+      de nouvelles possibilités de récompenses.
+    </p>
 
-  <p>Jouez, accomplissez des missions et gagnez des récompenses.</p>
+    <a class="button" href="#activities" id="start">
+      Découvrir la plateforme
+    </a>
 
+    <section class="features" id="activities">
+      <div class="feature">
+        <span>🎮</span>
+        <h3 id="game">Jeux</h3>
+        <p id="gameText">Découvrez des jeux amusants.</p>
+      </div>
+      <div class="feature">
+        <span>🎯</span>
+        <h3 id="mission">Missions</h3>
+        <p id="missionText">Découvrez des missions à accomplir.</p>
+      </div>
+      <div class="feature">
+        <span>📺</span>
+        <h3 id="video">Vidéos</h3>
+        <p id="videoText">Découvrez nos contenus vidéo.</p>
+      </div>
+      <div class="feature">
+        <span>🏆</span>
+        <h3 id="reward">Récompenses</h3>
+        <p id="rewardText">Consultez les futures récompenses.</p>
+      </div>
+    </section>
+
+    <p class="notice" id="notice">
+      Plateforme en cours de développement.
+      Les jeux, missions et récompenses ne sont pas encore actifs.
+    </p>
+  </main>
+
+  <footer>
+    © 2026 NOVA AVENUE — Tous droits réservés.
+  </footer>
+
+  <script>
+    const translations = {
+      fr: {
+        title: "Bienvenue sur NOVA AVENUE",
+        intro: "Jouez, accomplissez des missions et découvrez de nouvelles possibilités de récompenses.",
+        start: "Découvrir la plateforme",
+        game: "Jeux", gameText: "Découvrez des jeux amusants.",
+        mission: "Missions", missionText: "Découvrez des missions à accomplir.",
+        video: "Vidéos", videoText: "Découvrez nos contenus vidéo.",
+        reward: "Récompenses", rewardText: "Consultez les futures récompenses.",
+        notice: "Plateforme en cours de développement. Les jeux, missions et récompenses ne sont pas encore actifs."
+      },
+      en: {
+        title: "Welcome to NOVA AVENUE",
+        intro: "Play games, complete missions and discover new reward opportunities.",
+        start: "Discover the platform",
+        game: "Games", gameText: "Discover fun games.",
+        mission: "Missions", missionText: "Discover missions to complete.",
+        video: "Videos", videoText: "Discover our video content.",
+        reward: "Rewards", rewardText: "Explore future rewards.",
+        notice: "Platform under development. Games, missions and rewards are not active yet."
+      },
+      pt: {
+        title: "Bem-vindo à NOVA AVENUE",
+        intro: "Jogue, complete missões e descubra novas oportunidades de recompensas.",
+        start: "Descobrir a plataforma",
+        game: "Jogos", gameText: "Descubra jogos divertidos.",
+        mission: "Missões", missionText: "Descubra missões para completar.",
+        video: "Vídeos", videoText: "Descubra nossos vídeos.",
+        reward: "Recompensas", rewardText: "Conheça as futuras recompensas.",
+        notice: "Plataforma em desenvolvimento. Jogos, missões e recompensas ainda não estão ativos."
+      },
+      ar: {
+        title: "مرحبًا بك في NOVA AVENUE",
+        intro: "العب وأكمل المهام واكتشف فرصًا جديدة للمكافآت.",
+        start: "اكتشف المنصة",
+        game: "الألعاب", gameText: "اكتشف ألعابًا ممتعة.",
+        mission: "المهام", missionText: "اكتشف المهام المتاحة.",
+        video: "الفيديوهات", videoText: "اكتشف محتوى الفيديو.",
+        reward: "المكافآت", rewardText: "تعرّف على المكافآت المستقبلية.",
+        notice: "المنصة قيد التطوير. الألعاب والمهام والمكافآت غير متاحة بعد."
+      }
+    };
+
+    function changeLanguage() {
+      const lang = document.getElementById("language").value;
+      const t = translations[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      Object.keys(t).forEach(id => {
+        document.getElementById(id).textContent = t[id];
+      });
+    }
+  </script>
 </body>
-
 </html>
+
