@@ -43,7 +43,18 @@ p{line-height:1.5;color:#d7deea}
 <h3>🎁 Récompenses</h3>
 <p>Les récompenses seront disponibles après le lancement.</p>
 </div>
-</main>
+<div class="card" id="dashboard" style="display:none">
+  <h2>Mon tableau de bord</h2>
+  <p>Bienvenue dans ton espace membre NOVA AVENUE.</p>
+  <h3>💰 Mon solde</h3>
+  <p id="balance">0 points</p>
+  <h3>🎮 Jeux</h3>
+  <p>Nos jeux arrivent bientôt.</p>
+  <h3>🎯 Missions</h3>
+  <p>Nos missions arrivent bientôt.</p>
+  <h3>🎁 Récompenses</h3>
+  <p>Nos récompenses arrivent bientôt.</p>
+</div></main>
 <p><a href="#" onclick="forgotPassword(); return false;">Mot de passe oublié ?</a></p>
 <script>
 const SUPABASE_URL = "https://sejupsuytvbgkwdxqaxy.supabase.co";
@@ -100,7 +111,10 @@ async function login(){
  });
 
  if(error) message(error.message);
- else message("Connexion réussie ! Bienvenue sur NOVA AVENUE.");
+ else {
+  message("Connexion réussie ! Bienvenue sur NOVA AVENUE.");
+  document.getElementById("dashboard").style.display = "block";
+}
 }
 </script>
 </body>
