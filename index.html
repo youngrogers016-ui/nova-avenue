@@ -5,228 +5,435 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NOVA AVENUE</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root {
-  --bg: #080808;
-  --panel: #151515;
-  --text: #ffffff;
-  --muted: #aaaaaa;
-  --button: #eeeeee;
-  --button-text: #111111;
-  --border: #303030;
-  --accent: #d5d5d5;
+  --bg:#090909;
+  --surface:#151515;
+  --surface2:#211c13;
+  --text:#f8f5ee;
+  --muted:#aaa49a;
+  --gold:#d6b36a;
+  --gold-light:#f0d99e;
+  --border:#393126;
+  --input:#101010;
 }
 
 body.light {
-  --bg: #ffffff;
-  --panel: #f3f3f3;
-  --text: #111111;
-  --muted: #666666;
-  --button: #222222;
-  --button-text: #ffffff;
-  --border: #dddddd;
-  --accent: #333333;
+  --bg:#f7f4ed;
+  --surface:#ffffff;
+  --surface2:#f1eadc;
+  --text:#191711;
+  --muted:#706b60;
+  --gold:#98702c;
+  --gold-light:#c29a50;
+  --border:#e5dccb;
+  --input:#faf8f3;
 }
 
 * {
-  box-sizing: border-box;
+  box-sizing:border-box;
 }
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  transition: background .2s, color .2s;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  transition:background .25s,color .25s;
 }
 
-button, input, select {
-  font: inherit;
+button,input,select {
+  font:inherit;
 }
 
 button {
-  cursor: pointer;
-}
-
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px;
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  background: var(--bg);
-  z-index: 5;
-}
-
-.logo {
-  font-size: 21px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-.header-actions {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.small-button {
-  border: 1px solid var(--border);
-  background: var(--panel);
-  color: var(--text);
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  font-size: 18px;
-}
-
-.container {
-  width: 100%;
-  max-width: 900px;
-  margin: auto;
-  padding: 18px;
+  cursor:pointer;
 }
 
 .hidden {
-  display: none !important;
+  display:none !important;
+}
+
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 18px;
+  border-bottom:1px solid var(--border);
+  background:var(--bg);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.logo {
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.logo span {
+  color:var(--gold);
+}
+
+.header-actions {
+  display:flex;
+  gap:9px;
+}
+
+.icon-btn {
+  width:40px;
+  height:40px;
+  border:1px solid var(--border);
+  border-radius:50%;
+  background:var(--surface);
+  color:var(--gold);
+  font-size:18px;
+}
+
+.container {
+  max-width:950px;
+  margin:auto;
+  padding:18px;
 }
 
 .panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 18px;
-  margin-bottom: 16px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:19px;
+  margin-bottom:16px;
 }
 
-h1, h2, h3, p {
-  color: var(--text);
+.hero {
+  padding:27px 21px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#302315,#0c0c0c 75%);
+  border:1px solid #80612e;
+  color:#fff;
+  margin-bottom:18px;
+}
+
+body.light .hero {
+  background:linear-gradient(135deg,#f1e4c8,#fffaf0);
+  color:#211b10;
+}
+
+.hero h1 {
+  font-size:27px;
+  line-height:1.25;
+  margin:10px 0;
+  color:inherit;
+}
+
+.hero p {
+  color:inherit;
+  opacity:.75;
+  line-height:1.6;
+}
+
+.gold-label {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:1.8px;
+  font-weight:bold;
+  text-transform:uppercase;
+}
+
+h1,h2,h3,p {
+  color:var(--text);
+}
+
+h2 {
+  font-size:21px;
 }
 
 .muted {
-  color: var(--muted);
+  color:var(--muted);
+  line-height:1.6;
 }
 
-input, select {
-  width: 100%;
-  padding: 14px;
-  margin: 7px 0 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
+input,select {
+  width:100%;
+  padding:14px;
+  margin:7px 0 13px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:var(--input);
+  color:var(--text);
+  outline:none;
 }
 
-.main-button {
-  width: 100%;
-  padding: 14px;
-  background: var(--button);
-  color: var(--button-text);
-  border: none;
-  border-radius: 10px;
-  font-weight: bold;
-  margin: 6px 0;
+input:focus,select:focus {
+  border-color:var(--gold);
 }
 
-.secondary-button {
-  width: 100%;
-  padding: 13px;
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  margin: 6px 0;
+.gold-btn {
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:11px;
+  background:linear-gradient(110deg,#b88b42,#f0d99e);
+  color:#17120a;
+  font-weight:bold;
+  margin:6px 0;
 }
 
-.balance-card {
-  padding: 25px;
-  border-radius: 18px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  margin-bottom: 18px;
-}
-
-.balance-label {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.balance-number {
-  font-size: 36px;
-  font-weight: bold;
-  margin: 12px 0;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.feature {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 18px 12px;
-  border-radius: 14px;
-  text-align: left;
-  min-height: 105px;
-}
-
-.feature strong {
-  display: block;
-  margin-bottom: 8px;
-}
-
-.feature span {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.section {
-  margin-top: 22px;
-}
-
-.nav {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 7px;
-  margin: 18px 0;
-}
-
-.nav button {
-  background: var(--panel);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 11px 5px;
-  border-radius: 10px;
-  font-size: 12px;
+.outline-btn {
+  width:100%;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:transparent;
+  color:var(--text);
+  margin:6px 0;
 }
 
 .message {
-  font-size: 14px;
-  color: var(--muted);
-  min-height: 20px;
-  margin: 8px 0;
+  color:var(--gold);
+  font-size:13px;
+  line-height:1.5;
+  min-height:18px;
+}
+
+/* LUXURY MEMBER DASHBOARD */
+
+#memberArea {
+  max-width:600px;
+  padding:17px;
+  padding-bottom:105px;
+}
+
+.lux-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:12px 0 24px;
+}
+
+.lux-welcome {
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:.5px;
+}
+
+.lux-title {
+  font-size:25px;
+  margin:7px 0;
+  font-weight:800;
+}
+
+.lux-avatar {
+  width:49px;
+  height:49px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#17120a;
+  font-size:21px;
+  font-weight:bold;
+  background:linear-gradient(135deg,#b88b42,#f0d99e);
+}
+
+.lux-wallet {
+  padding:24px;
+  border-radius:23px;
+  background:
+    radial-gradient(circle at 100% 0%,#59431e 0%,transparent 42%),
+    linear-gradient(135deg,#211a10,#090909 75%);
+  border:1px solid #92703b;
+  color:#fff;
+  box-shadow:0 14px 35px #0005;
+  position:relative;
+  overflow:hidden;
+}
+
+.lux-wallet:after {
+  content:"NOVA";
+  position:absolute;
+  right:8px;
+  bottom:-12px;
+  font-size:65px;
+  font-weight:900;
+  color:#ffffff08;
+  letter-spacing:5px;
+  pointer-events:none;
+}
+
+.lux-wallet > * {
+  position:relative;
+  z-index:1;
+}
+
+.lux-wallet-label {
+  color:#d8c69f;
+  font-size:12px;
+  letter-spacing:1.5px;
+}
+
+.lux-balance {
+  color:#f2d99f;
+  font-size:35px;
+  font-weight:800;
+  margin:15px 0;
+  overflow-wrap:anywhere;
+}
+
+.lux-wallet-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  border-top:1px solid #80612e;
+  padding-top:15px;
+  color:#d8c69f;
+  font-size:12px;
+}
+
+.lux-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:26px 2px 14px;
+}
+
+.lux-heading h2 {
+  font-size:19px;
+  margin:0;
+}
+
+.lux-heading span {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.lux-actions {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.lux-action {
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:var(--surface);
+  color:var(--text);
+  padding:17px 14px;
+  text-align:left;
+  min-height:135px;
+  transition:transform .2s,border-color .2s;
+}
+
+.lux-action:active {
+  transform:scale(.97);
+}
+
+.lux-action-icon {
+  width:43px;
+  height:43px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  background:var(--surface2);
+  color:var(--gold);
+  font-size:22px;
+  margin-bottom:14px;
+}
+
+.lux-action strong {
+  display:block;
+  font-size:15px;
+  margin-bottom:7px;
+}
+
+.lux-action small {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.4;
+}
+
+.lux-banner {
+  padding:19px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  border-radius:18px;
+  margin-top:15px;
+}
+
+.lux-banner p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+.lux-content {
+  min-height:280px;
+}
+
+.lux-bottom-nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:30;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  padding:10px 5px calc(10px + env(safe-area-inset-bottom));
+  background:var(--surface);
+  border-top:1px solid var(--border);
+}
+
+.lux-bottom-nav button {
+  background:transparent;
+  border:0;
+  color:var(--muted);
+  font-size:10px;
+  padding:5px 1px;
+}
+
+.lux-bottom-nav button span {
+  display:block;
+  font-size:21px;
+  margin-bottom:5px;
+}
+
+.lux-bottom-nav button.active {
+  color:var(--gold);
+  font-weight:bold;
 }
 
 footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  padding: 25px 10px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:25px 12px;
 }
 
-@media (max-width: 380px) {
-  .grid {
-    grid-template-columns: 1fr 1fr;
+@media(min-width:650px) {
+  #memberArea {
+    max-width:850px;
   }
-  .balance-number {
-    font-size: 30px;
+
+  .lux-actions {
+    grid-template-columns:repeat(4,1fr);
+  }
+}
+
+@media(max-width:380px) {
+  .logo {
+    font-size:17px;
+  }
+
+  .lux-balance {
+    font-size:29px;
+  }
+
+  .lux-action {
+    padding:14px 11px;
   }
 }
 </style>
@@ -235,47 +442,55 @@ footer {
 <body>
 
 <header>
-  <div class="logo">NOVA AVENUE</div>
+  <div class="logo">NOVA <span>AVENUE</span></div>
+
   <div class="header-actions">
-    <button class="small-button" id="themeBtn" onclick="toggleTheme()" aria-label="Changer le thème">☀️</button>
-    <button class="small-button hidden" id="logoutTop" onclick="logout()" aria-label="Déconnexion">↪</button>
+    <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">☀</button>
+    <button class="icon-btn hidden" onclick="logout()" id="logoutBtn">↪</button>
   </div>
 </header>
 
-<!-- ESPACE PUBLIC / CONNEXION -->
+<!-- ESPACE PUBLIC ET CONNEXION -->
+
 <main class="container" id="authArea">
 
-  <section class="panel">
-    <h1>Bienvenue sur NOVA AVENUE</h1>
-    <p class="muted">
-      Découvre une nouvelle façon de participer à des missions et activités récompensées.
-    </p>
+  <section class="hero">
+    <div class="gold-label">Bienvenue dans ton univers</div>
+    <h1>Découvre l'expérience NOVA AVENUE</h1>
+    <p>Un espace moderne pour découvrir des jeux, des missions et des récompenses.</p>
   </section>
 
   <section class="panel">
+    <div class="gold-label">Nouveau membre</div>
     <h2>Créer un compte</h2>
-    <input id="signupEmail" type="email" placeholder="Ton adresse e-mail">
-    <input id="signupPassword" type="password" placeholder="Créer un mot de passe (8 caractères minimum)">
-    <button class="main-button" onclick="signup()">Créer mon compte</button>
 
+    <input id="signupEmail" type="email" placeholder="Adresse e-mail">
+    <input id="signupPassword" type="password" placeholder="Mot de passe (8 caractères minimum)">
+
+    <button class="gold-btn" onclick="signup()">Créer mon compte</button>
     <div class="message" id="signupMessage"></div>
   </section>
 
   <section class="panel">
+    <div class="gold-label">Espace membre</div>
     <h2>Se connecter</h2>
-    <input id="loginEmail" type="email" placeholder="Ton adresse e-mail">
-    <input id="loginPassword" type="password" placeholder="Ton mot de passe">
-    <button class="main-button" onclick="login()">Se connecter</button>
-    <button class="secondary-button" onclick="forgotPassword()">Mot de passe oublié ?</button>
-    <button class="secondary-button" onclick="googleLogin()">Continuer avec Google</button>
+
+    <input id="loginEmail" type="email" placeholder="Adresse e-mail">
+    <input id="loginPassword" type="password" placeholder="Mot de passe">
+
+    <button class="gold-btn" onclick="login()">Se connecter</button>
+    <button class="outline-btn" onclick="googleLogin()">Continuer avec Google</button>
+    <button class="outline-btn" onclick="forgotPassword()">Mot de passe oublié ?</button>
+
     <div class="message" id="loginMessage"></div>
   </section>
 
   <section class="panel">
-    <h3>Ton pays</h3>
-    <p class="muted">Sélectionne ton pays si la détection automatique ne fonctionne pas.</p>
+    <div class="gold-label">Localisation</div>
+    <h3>Choisir mon pays</h3>
+
     <select id="countrySelect" onchange="saveCountry()">
-      <option value="">Choisir un pays</option>
+      <option value="">Sélectionner un pays</option>
       <option value="CM">Cameroun</option>
       <option value="FR">France</option>
       <option value="CI">Côte d'Ivoire</option>
@@ -288,95 +503,190 @@ footer {
       <option value="PT">Portugal</option>
     </select>
   </section>
+
 </main>
 
-<!-- TABLEAU DE BORD MEMBRE -->
+<!-- TABLEAU DE BORD LUXURY -->
+
 <main class="container hidden" id="memberArea">
 
-  <section>
-    <h2>Mon espace membre</h2>
-    <p class="muted" id="memberEmail">Bienvenue !</p>
-  </section>
-
-  <section class="balance-card">
-    <div class="balance-label">MON SOLDE</div>
-    <div class="balance-number" id="balance">0 XAF</div>
-    <div class="muted">Solde disponible sur ton compte</div>
-  </section>
-
-  <nav class="nav">
-    <button onclick="showSection('homeSection')">Accueil</button>
-    <button onclick="showSection('missionsSection')">Missions</button>
-    <button onclick="showSection('gamesSection')">Jeux</button>
-    <button onclick="showSection('walletSection')">Portefeuille</button>
-  </nav>
-
-  <section id="homeSection" class="section">
-    <h2>Tableau de bord</h2>
-
-    <div class="grid">
-      <div class="feature">
-        <strong>🎯 Missions</strong>
-        <span>Découvre les missions disponibles.</span>
-      </div>
-      <div class="feature">
-        <strong>🎮 Jeux</strong>
-        <span>Découvre les activités de jeu.</span>
-      </div>
-      <div class="feature">
-        <strong>💰 Récompenses</strong>
-        <span>Consulte tes récompenses.</span>
-      </div>
-      <div class="feature">
-        <strong>👥 Parrainage</strong>
-        <span>Invite tes amis sur NOVA AVENUE.</span>
-      </div>
+  <div class="lux-header">
+    <div>
+      <div class="lux-welcome">BIENVENUE DANS TON ESPACE</div>
+      <div class="lux-title">Bonjour 👋</div>
+      <div class="lux-welcome" id="memberEmail">Membre NOVA AVENUE</div>
     </div>
 
-    <div class="panel section">
-      <h3>Bienvenue dans NOVA AVENUE</h3>
-      <p class="muted">
-        Ton espace personnel est ici. Les missions, jeux et récompenses seront ajoutés progressivement.
-      </p>
+    <div class="lux-avatar">N</div>
+  </div>
+
+  <!-- CARTE PORTEFEUILLE -->
+
+  <section class="lux-wallet">
+    <div class="lux-wallet-label">✦ NOVA AVENUE WALLET</div>
+    <div class="lux-balance" id="balance">0 XAF</div>
+
+    <div class="lux-wallet-footer">
+      <span>Solde disponible</span>
+      <span>◆ PREMIUM</span>
     </div>
   </section>
 
-  <section id="missionsSection" class="section hidden">
-    <div class="panel">
+  <!-- ACCUEIL -->
+
+  <section id="homeSection" class="lux-content">
+
+    <div class="lux-heading">
+      <h2>Mon espace</h2>
+      <span>EXPLORER</span>
+    </div>
+
+    <div class="lux-actions">
+
+      <button class="lux-action" onclick="showSection('missionsSection')">
+        <div class="lux-action-icon">✦</div>
+        <strong>Mes missions</strong>
+        <small>Découvrir les missions</small>
+      </button>
+
+      <button class="lux-action" onclick="showSection('gamesSection')">
+        <div class="lux-action-icon">♟</div>
+        <strong>Mes jeux</strong>
+        <small>Explorer les jeux</small>
+      </button>
+
+      <button class="lux-action" onclick="showSection('walletSection')">
+        <div class="lux-action-icon">◈</div>
+        <strong>Récompenses</strong>
+        <small>Consulter mon solde</small>
+      </button>
+
+      <button class="lux-action" onclick="showSection('referralSection')">
+        <div class="lux-action-icon">♧</div>
+        <strong>Parrainage</strong>
+        <small>Inviter mes amis</small>
+      </button>
+
+    </div>
+
+    <div class="lux-heading">
+      <h2>À la une</h2>
+      <span>NOVA</span>
+    </div>
+
+    <div class="lux-banner">
+      <div class="gold-label">NOVA AVENUE</div>
+      <h3>Ton aventure commence ici</h3>
+      <p>Retrouve progressivement les missions partenaires, les jeux et les récompenses dans ton espace personnel.</p>
+    </div>
+
+  </section>
+
+  <!-- MISSIONS -->
+
+  <section id="missionsSection" class="lux-content hidden">
+    <div class="lux-heading">
       <h2>Mes missions</h2>
-      <p class="muted">Les missions seront affichées ici lorsqu'elles seront disponibles.</p>
+      <span>MISSIONS</span>
+    </div>
+
+    <div class="lux-banner">
+      <div class="lux-action-icon">✦</div>
+      <h2>Découvrir les missions</h2>
+      <p>Les missions seront affichées ici après leur intégration et leur validation par les partenaires.</p>
     </div>
   </section>
 
-  <section id="gamesSection" class="section hidden">
-    <div class="panel">
+  <!-- JEUX -->
+
+  <section id="gamesSection" class="lux-content hidden">
+    <div class="lux-heading">
+      <h2>Univers des jeux</h2>
+      <span>GAMING</span>
+    </div>
+
+    <div class="lux-banner">
+      <div class="lux-action-icon">♟</div>
       <h2>Mes jeux</h2>
-      <p class="muted">Les jeux seront ajoutés ici après leur intégration.</p>
+      <p>Les jeux partenaires seront ajoutés ici lorsqu'ils seront disponibles.</p>
     </div>
   </section>
 
-  <section id="walletSection" class="section hidden">
-    <div class="panel">
+  <!-- PORTEFEUILLE -->
+
+  <section id="walletSection" class="lux-content hidden">
+    <div class="lux-heading">
       <h2>Mon portefeuille</h2>
-      <p>Solde : <strong id="walletBalance">0 XAF</strong></p>
-      <p class="muted">Retrait minimum prévu : 1 000 XAF.</p>
-      <p class="muted">Le système de retrait sera activé après l'intégration des paiements.</p>
+      <span>WALLET</span>
+    </div>
+
+    <div class="lux-banner">
+      <div class="gold-label">SOLDE DISPONIBLE</div>
+      <h2 id="walletBalance">0 XAF</h2>
+      <p>Retrait minimum prévu : 1 000 XAF.</p>
+      <p>Les retraits seront activés après l'intégration du système de paiement.</p>
+    </div>
+
+    <div class="lux-banner">
+      <h3>Historique des transactions</h3>
+      <p>L'historique sera affiché ici lorsque le système de transactions sera intégré.</p>
     </div>
   </section>
 
-  <section class="panel section">
-    <h3>Paramètres</h3>
-    <p class="muted">Choisis ton apparence préférée.</p>
-    <button class="secondary-button" onclick="setTheme('dark')">Mode sombre</button>
-    <button class="secondary-button" onclick="setTheme('light')">Mode clair</button>
-    <button class="secondary-button" onclick="logout()">Se déconnecter</button>
+  <!-- PARRAINAGE -->
+
+  <section id="referralSection" class="lux-content hidden">
+    <div class="lux-heading">
+      <h2>Mon parrainage</h2>
+      <span>INVITATION</span>
+    </div>
+
+    <div class="lux-banner">
+      <div class="lux-action-icon">♧</div>
+      <h2>Invite tes amis</h2>
+      <p>Ton lien personnel et tes récompenses de parrainage seront ajoutés ici.</p>
+    </div>
+  </section>
+
+  <!-- PARAMÈTRES -->
+
+  <section class="lux-banner">
+    <div class="gold-label">PERSONNALISATION</div>
+    <h3>Apparence de mon espace</h3>
+    <button class="outline-btn" onclick="setTheme('dark')">Mode noir et or</button>
+    <button class="outline-btn" onclick="setTheme('light')">Mode clair et or</button>
+    <button class="outline-btn" onclick="logout()">Se déconnecter</button>
   </section>
 
 </main>
 
-<footer>
-  NOVA AVENUE © 2026
-</footer>
+<!-- MENU FIXE EN BAS -->
+
+<nav class="lux-bottom-nav hidden" id="luxNav">
+
+  <button class="active" onclick="showSection('homeSection',this)">
+    <span>⌂</span>Accueil
+  </button>
+
+  <button onclick="showSection('missionsSection',this)">
+    <span>✦</span>Missions
+  </button>
+
+  <button onclick="showSection('gamesSection',this)">
+    <span>♟</span>Jeux
+  </button>
+
+  <button onclick="showSection('walletSection',this)">
+    <span>◈</span>Solde
+  </button>
+
+  <button onclick="showSection('referralSection',this)">
+    <span>♧</span>Inviter
+  </button>
+
+</nav>
+
+<footer>NOVA AVENUE © 2026 — Tous droits réservés</footer>
 
 <script>
 const SUPABASE_URL = "https://sejupsuytvbgkwdxqaxy.supabase.co";
@@ -387,14 +697,14 @@ const client = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-let currentUser = null;
-
 // THÈME
+
 function setTheme(theme) {
-  document.body.classList.toggle("light", theme === "light");
-  localStorage.setItem("nova_theme", theme);
+  document.body.classList.toggle("light",theme === "light");
+  localStorage.setItem("nova_theme",theme);
+
   document.getElementById("themeBtn").textContent =
-    theme === "light" ? "🌙" : "☀️";
+    theme === "light" ? "☾" : "☀";
 }
 
 function toggleTheme() {
@@ -405,12 +715,13 @@ function toggleTheme() {
 setTheme(localStorage.getItem("nova_theme") || "dark");
 
 // PAYS
+
 function saveCountry() {
   const select = document.getElementById("countrySelect");
-  const code = select.value;
-  if (!code) return;
 
-  localStorage.setItem("nova_country", code);
+  if (!select.value) return;
+
+  localStorage.setItem("nova_country",select.value);
   localStorage.setItem(
     "nova_country_name",
     select.options[select.selectedIndex].text
@@ -419,6 +730,7 @@ function saveCountry() {
 
 async function detectCountry() {
   const saved = localStorage.getItem("nova_country");
+
   if (saved) {
     document.getElementById("countrySelect").value = saved;
     return;
@@ -429,16 +741,19 @@ async function detectCountry() {
     const data = await response.json();
 
     if (data.country_code) {
-      localStorage.setItem("nova_country", data.country_code);
-      localStorage.setItem("nova_country_name", data.country_name || "");
-      document.getElementById("countrySelect").value = data.country_code;
+      localStorage.setItem("nova_country",data.country_code);
+      localStorage.setItem("nova_country_name",data.country_name || "");
+
+      document.getElementById("countrySelect").value =
+        data.country_code;
     }
-  } catch (error) {
+  } catch(error) {
     console.log("Détection du pays indisponible.");
   }
 }
 
 // INSCRIPTION
+
 async function signup() {
   const email = document.getElementById("signupEmail").value.trim();
   const password = document.getElementById("signupPassword").value;
@@ -447,26 +762,26 @@ async function signup() {
   message.textContent = "";
 
   if (!email || password.length < 8) {
-    message.textContent = "Entre un e-mail valide et un mot de passe de 8 caractères minimum.";
+    message.textContent =
+      "Entre un e-mail valide et un mot de passe de 8 caractères minimum.";
     return;
   }
 
-  const { error } = await client.auth.signUp({
+  const {error} = await client.auth.signUp({
     email,
     password,
     options: {
-      emailRedirectTo: window.location.origin
+      emailRedirectTo:window.location.origin
     }
   });
 
-  if (error) {
-    message.textContent = error.message;
-  } else {
-    message.textContent = "Inscription envoyée ! Vérifie ta boîte e-mail pour confirmer ton compte.";
-  }
+  message.textContent = error
+    ? error.message
+    : "Inscription envoyée ! Vérifie ta boîte e-mail pour confirmer ton compte.";
 }
 
 // CONNEXION
+
 async function login() {
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
@@ -474,7 +789,7 @@ async function login() {
 
   message.textContent = "";
 
-  const { error } = await client.auth.signInWithPassword({
+  const {error} = await client.auth.signInWithPassword({
     email,
     password
   });
@@ -485,31 +800,35 @@ async function login() {
 }
 
 // GOOGLE
+
 async function googleLogin() {
-  const { error } = await client.auth.signInWithOAuth({
-    provider: "google",
-    options: {
-      redirectTo: window.location.origin
+  const {error} = await client.auth.signInWithOAuth({
+    provider:"google",
+    options:{
+      redirectTo:window.location.origin
     }
   });
 
   if (error) {
-    document.getElementById("loginMessage").textContent = error.message;
+    document.getElementById("loginMessage").textContent =
+      error.message;
   }
 }
 
 // MOT DE PASSE OUBLIÉ
+
 async function forgotPassword() {
   const email = document.getElementById("loginEmail").value.trim();
   const message = document.getElementById("loginMessage");
 
   if (!email) {
-    message.textContent = "Entre ton adresse e-mail dans le champ de connexion.";
+    message.textContent =
+      "Entre ton adresse e-mail dans le champ de connexion.";
     return;
   }
 
-  const { error } = await client.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin
+  const {error} = await client.auth.resetPasswordForEmail(email,{
+    redirectTo:window.location.origin
   });
 
   message.textContent = error
@@ -517,96 +836,118 @@ async function forgotPassword() {
     : "Un lien de réinitialisation a été envoyé si cette adresse existe.";
 }
 
-// AFFICHAGE DES ESPACES
+// AFFICHAGE MEMBRE
+
 function showMemberArea(user) {
-  currentUser = user;
   document.getElementById("authArea").classList.add("hidden");
   document.getElementById("memberArea").classList.remove("hidden");
-  document.getElementById("logoutTop").classList.remove("hidden");
+  document.getElementById("luxNav").classList.remove("hidden");
+  document.getElementById("logoutBtn").classList.remove("hidden");
+
   document.getElementById("memberEmail").textContent =
     user.email || "Membre NOVA AVENUE";
 
+  showSection("homeSection");
   loadWallet(user.id);
 }
 
+// AFFICHAGE CONNEXION
+
 function showAuthArea() {
-  currentUser = null;
   document.getElementById("authArea").classList.remove("hidden");
   document.getElementById("memberArea").classList.add("hidden");
-  document.getElementById("logoutTop").classList.add("hidden");
+  document.getElementById("luxNav").classList.add("hidden");
+  document.getElementById("logoutBtn").classList.add("hidden");
 }
 
-// SOLDE
+// PORTEFEUILLE
+
 async function loadWallet(userId) {
-  const balanceElement = document.getElementById("balance");
-  const walletElement = document.getElementById("walletBalance");
+  const balance = document.getElementById("balance");
+  const walletBalance = document.getElementById("walletBalance");
 
-  balanceElement.textContent = "Chargement...";
-  walletElement.textContent = "Chargement...";
+  balance.textContent = "Chargement...";
+  walletBalance.textContent = "Chargement...";
 
-  const { data, error } = await client
+  const {data,error} = await client
     .from("wallets")
     .select("points_balance")
-    .eq("user_id", userId)
+    .eq("user_id",userId)
     .maybeSingle();
 
   if (error) {
-    console.error("Erreur portefeuille :", error);
-    balanceElement.textContent = "Indisponible";
-    walletElement.textContent = "Indisponible";
+    console.error("Erreur portefeuille :",error);
+    balance.textContent = "Indisponible";
+    walletBalance.textContent = "Indisponible";
     return;
   }
 
   const amount = Number(data?.points_balance || 0);
   const formatted = amount.toLocaleString("fr-FR") + " XAF";
 
-  balanceElement.textContent = formatted;
-  walletElement.textContent = formatted;
+  balance.textContent = formatted;
+  walletBalance.textContent = formatted;
 }
 
-// NAVIGATION INTERNE
-function showSection(sectionId) {
+// NAVIGATION DU TABLEAU
+
+function showSection(sectionId,button) {
   const sections = [
     "homeSection",
     "missionsSection",
     "gamesSection",
-    "walletSection"
+    "walletSection",
+    "referralSection"
   ];
 
   sections.forEach(id => {
-    document.getElementById(id).classList.toggle(
-      "hidden",
-      id !== sectionId
-    );
+    const section = document.getElementById(id);
+
+    if (section) {
+      section.classList.toggle("hidden",id !== sectionId);
+    }
   });
+
+  document.querySelectorAll(".lux-bottom-nav button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if (button) {
+    button.classList.add("active");
+  } else {
+    const navButtons = document.querySelectorAll(".lux-bottom-nav button");
+    navButtons[0].classList.add("active");
+  }
+
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 // DÉCONNEXION
+
 async function logout() {
-  const { error } = await client.auth.signOut();
+  const {error} = await client.auth.signOut();
 
   if (error) {
-    alert("Impossible de se déconnecter : " + error.message);
-    return;
+    alert("Erreur de déconnexion : " + error.message);
   }
-
-  showAuthArea();
 }
 
 // ÉTAT DE CONNEXION
-client.auth.onAuthStateChange((event, session) => {
+
+client.auth.onAuthStateChange((event,session) => {
   setTimeout(() => {
     if (session?.user) {
       showMemberArea(session.user);
     } else {
       showAuthArea();
     }
-  }, 0);
+  },0);
 });
 
-// VÉRIFICATION AU DÉMARRAGE
+// VÉRIFICATION SESSION
+
 async function checkSession() {
-  const { data, error } = await client.auth.getSession();
+  const {data,error} = await client.auth.getSession();
 
   if (!error && data.session?.user) {
     showMemberArea(data.session.user);
