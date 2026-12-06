@@ -288,6 +288,19 @@ themeButton.textContent =
   document.body.classList.contains("nova-light") ? "🌙" : "☀️";
 
 themeButton.addEventListener("click", changeNovaTheme);
+/* Tableau de bord en mode jour */
+body.nova-light #dashboard,
+body.nova-light .card {
+  background: #f1f1f1 !important;
+  color: #111111 !important;
+}
+
+/* Tableau de bord en mode nuit */
+body.nova-dark #dashboard,
+body.nova-dark .card {
+  background: #171717 !important;
+  color: #ffffff !important;
+}
 </script>
 </body>
 </html>
