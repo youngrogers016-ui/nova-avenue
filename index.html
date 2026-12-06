@@ -36,8 +36,38 @@ button.secondary{background:#334761;color:white}
 p{line-height:1.5;color:#d7deea}
 #message{color:#ffcf70;overflow-wrap:anywhere}
 </style>
+  <style>
+body {
+  background: var(--nova-bg);
+  color: var(--nova-text);
+  transition: background 0.3s, color 0.3s;
+}
+
+body.nova-light {
+  --nova-bg: #ffffff;
+  --nova-text: #111111;
+}
+
+body.nova-dark {
+  --nova-bg: #000000;
+  --nova-text: #ffffff;
+}
+
+.nova-theme-button {
+  padding: 12px;
+  margin: 5px;
+  border-radius: 10px;
+  border: 1px solid #888;
+  cursor: pointer;
+}
+</style>
 </head>
-<body><div style="padding:12px;color:white;text-align:center">
+<body><script>
+const savedTheme = localStorage.getItem("nova_theme") || "dark";
+document.body.classList.add(
+  savedTheme === "light" ? "nova-light" : "nova-dark"
+);
+</script><div style="padding:12px;color:white;text-align:center">
   🌍 Pays : <span id="novaCountry">Détection...</span>
 </div>
 
@@ -211,6 +241,33 @@ async function signup(){
    }
   }
  }
+</script>
+  <button id="novaThemeToggle"
+style="position:fixed;top:15px;right:15px;
+width:42px;height:42px;border-radius:50%;
+border:1px solid #888;background:#333;
+color:white;font-size:20px;cursor:pointer;
+z-index:9999;padding:0;">
+🌙
+</button>
+
+<script>
+const themeButton = document.getElementById("novaThemeToggle");
+
+function changeNovaTheme() {
+  const isLight = document.body.classList.contains("nova-light");
+
+  document.body.classList.remove("nova-light", "nova-dark");
+  document.body.classList.add(isLight ? "nova-dark" : "nova-light");
+
+  localStorage.setItem("nova_theme", isLight ? "dark" : "light");
+  themeButton.textContent = isLight ? "☀️" : "🌙";
+}
+
+themeButton.textContent =
+  document.body.classList.contains("nova-light") ? "🌙" : "☀️";
+
+themeButton.addEventListener("click", changeNovaTheme);
 </script>
 </body>
 </html>
