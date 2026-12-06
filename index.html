@@ -1,103 +1,148 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <script>
-async function detectCountry() {
-  try {
-    const response = await fetch("https://ipapi.co/json/");
-    const data = await response.json();
-
-    if (data.country_code) {
-      localStorage.setItem("nova_country", data.country_code);
-      localStorage.setItem("nova_country_name", data.country_name);
-      console.log("Pays détecté :", data.country_name);
-    }
-  } catch (error) {
-    console.log("Détection du pays indisponible");
-  }
-}
-
-detectCountry();
-</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NOVA AVENUE</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#101827;color:white;text-align:center}
-header{padding:25px;background:#17243a}
-h1{color:#ffb52e}
-main{max-width:480px;margin:25px auto;padding:20px}
-.card{background:#1d2b42;padding:22px;border-radius:15px;margin:15px 0}
-input,button{width:100%;box-sizing:border-box;padding:14px;margin:8px 0;border:0;border-radius:8px;font-size:16px}
-button{background:#ffb52e;color:#17243a;font-weight:bold}
-button.secondary{background:#334761;color:white}
-p{line-height:1.5;color:#d7deea}
-#message{color:#ffcf70;overflow-wrap:anywhere}
-</style>
-  <style>
-body {
-  background: var(--nova-bg) !important;
-  color: var(--nova-text) !important;
-  transition: background 0.3s, color 0.3s;
+* {
+  box-sizing: border-box;
 }
 
-body.nova-light {
-  --nova-bg: #ffffff;
-  --nova-text: #111111;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: var(--bg);
+  color: var(--text);
+  transition: background .3s, color .3s;
 }
 
 body.nova-dark {
-  --nova-bg: #000000;
-  --nova-text: #ffffff;
+  --bg: #000000;
+  --text: #ffffff;
+  --card: #171717;
+  --field: #252525;
+  --button: #eeeeee;
+  --button-text: #111111;
+  --secondary: #444444;
 }
 
-/* Mode jour : toutes les écritures en noir */
-body.nova-light,
-body.nova-light header,
-body.nova-light main,
-body.nova-light div,
-body.nova-light p,
-body.nova-light h1,
-body.nova-light h2,
-body.nova-light h3,
-body.nova-light label,
-body.nova-light a {
-  color: #111111 !important;
+body.nova-light {
+  --bg: #ffffff;
+  --text: #111111;
+  --card: #f1f1f1;
+  --field: #ffffff;
+  --button: #dddddd;
+  --button-text: #111111;
+  --secondary: #cccccc;
 }
 
-/* Mode nuit : toutes les écritures en blanc */
-body.nova-dark,
-body.nova-dark header,
-body.nova-dark main,
-body.nova-dark div,
-body.nova-dark p,
-body.nova-dark h1,
-body.nova-dark h2,
-body.nova-dark h3,
-body.nova-dark label,
-body.nova-dark a {
-  color: #ffffff !important;
+header {
+  padding: 25px;
+  background: var(--card);
+  color: var(--text);
+}
+
+h1, h2, h3, p, label, a, span {
+  color: var(--text);
+}
+
+h1 {
+  letter-spacing: 2px;
+}
+
+main {
+  max-width: 480px;
+  margin: 20px auto;
+  padding: 15px;
+}
+
+.card {
+  background: var(--card);
+  color: var(--text);
+  padding: 22px;
+  border-radius: 15px;
+  margin: 15px 0;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+input, select {
+  border: 1px solid #888;
+  background: var(--field);
+  color: var(--text);
+}
+
+button {
+  border: 0;
+  background: var(--button);
+  color: var(--button-text);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: var(--secondary);
+  color: var(--text);
+}
+
+#message {
+  overflow-wrap: anywhere;
+}
+
+#novaThemeToggle {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  border: 1px solid #888;
+  background: #333333;
+  color: white;
+  font-size: 20px;
+  z-index: 9999;
+}
+
+#dashboard {
+  display: none;
+}
+
+#balance {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+a {
+  cursor: pointer;
 }
 </style>
 </head>
-<body><script>
-const savedTheme = localStorage.getItem("nova_theme") || "dark";
-document.body.classList.add(
-  savedTheme === "light" ? "nova-light" : "nova-dark"
-);
-</script><div style="padding:12px;color:white;text-align:center">
+
+<body class="nova-dark">
+
+<button id="novaThemeToggle" type="button">☀️</button>
+
+<div style="padding:12px">
   🌍 Pays : <span id="novaCountry">Détection...</span>
 </div>
 
-<script>
-const country = localStorage.getItem("nova_country_name");
-document.getElementById("novaCountry").textContent =
-  country || "Non détecté";
-</script><div style="text-align:center;padding:15px;color:white">
+<div style="padding:10px">
   <label for="countrySelect">Choisir mon pays :</label>
-  <select id="countrySelect" style="padding:12px;margin:10px">
+  <select id="countrySelect">
     <option value="">Choisir un pays</option>
     <option value="CM">Cameroun</option>
     <option value="FR">France</option>
@@ -112,78 +157,195 @@ document.getElementById("novaCountry").textContent =
   </select>
 </div>
 
-<script>
-document.getElementById("countrySelect").addEventListener("change", function() {
-  if (this.value) {
-    localStorage.setItem("nova_country", this.value);
-    document.getElementById("novaCountry").textContent =
-      this.options[this.selectedIndex].text;
-  }
-});
-</script>
 <header>
-<h1>NOVA AVENUE</h1>
-<p>Jouez, accomplissez des missions et gagnez des récompenses.</p>
+  <h1>NOVA AVENUE</h1>
+  <p>Jouez, accomplissez des missions et gagnez des récompenses.</p>
 </header>
+
 <main>
-<div class="card">
-<h2>Bienvenue sur NOVA AVENUE</h2>
-<p>Crée ton compte ou connecte-toi pour rejoindre notre plateforme.</p>
-<input id="email" type="email" placeholder="Ton adresse e-mail">
-<input id="password" type="password" placeholder="Mot de passe (8 caractères minimum)">
-<button onclick="signup()">Créer mon compte</button>
-<button class="secondary" onclick="login()">Se connecter</button>
-<button onclick="googleLogin()">Continuer avec Google</button>
-<p id="message"></p>
-</div>
 
-<div class="card">
-<h3>🎮 Jeux</h3>
-<p>Découvre bientôt nos jeux.</p>
-<h3>🎯 Missions</h3>
-<p>Accomplis des missions pour gagner des points.</p>
-<h3>🎁 Récompenses</h3>
-<p>Les récompenses seront disponibles après le lancement.</p>
-</div>
-<div class="card" id="dashboard" style="display:none">
-  <h2>Mon tableau de bord</h2>
-  <p>Bienvenue dans ton espace membre NOVA AVENUE.</p>
-  <h3>💰 Mon solde</h3>
-  <p id="balance">0 points</p>
-  <h3>🎮 Jeux</h3>
-  <p>Nos jeux arrivent bientôt.</p>
-  <h3>🎯 Missions</h3>
-  <p>Nos missions arrivent bientôt.</p>
-  <h3>🎁 Récompenses</h3>
-  <p>Nos récompenses arrivent bientôt.</p>
-</div></main>
-<p><a href="#" onclick="forgotPassword(); return false;">Mot de passe oublié ?</a></p>
+  <!-- ESPACE INSCRIPTION ET CONNEXION -->
+  <div class="card" id="authCard">
+    <h2>Bienvenue sur NOVA AVENUE</h2>
+    <p>Crée ton compte ou connecte-toi pour rejoindre notre plateforme.</p>
+
+    <input id="email" type="email" placeholder="Ton adresse e-mail">
+
+    <input id="password" type="password"
+    placeholder="Mot de passe (8 caractères minimum)">
+
+    <button type="button" onclick="signup()">
+      Créer mon compte
+    </button>
+
+    <button type="button" class="secondary" onclick="login()">
+      Se connecter
+    </button>
+
+    <button type="button" onclick="googleLogin()">
+      Continuer avec Google
+    </button>
+
+    <p>
+      <a href="#" onclick="forgotPassword(); return false;">
+        Mot de passe oublié ?
+      </a>
+    </p>
+
+    <p id="message"></p>
+  </div>
+
+  <!-- INFORMATIONS PUBLIQUES -->
+  <div class="card" id="publicInfo">
+    <h3>🎮 Jeux</h3>
+    <p>Découvre bientôt nos jeux.</p>
+
+    <h3>🎯 Missions</h3>
+    <p>Accomplis des missions pour gagner des points.</p>
+
+    <h3>🎁 Récompenses</h3>
+    <p>Les récompenses seront disponibles après le lancement.</p>
+  </div>
+
+  <!-- TABLEAU DE BORD MEMBRE -->
+  <div class="card" id="dashboard">
+    <h2>Mon tableau de bord</h2>
+    <p>Bienvenue dans ton espace membre NOVA AVENUE.</p>
+
+    <h3>💰 Mon solde</h3>
+    <p id="balance">0 points</p>
+
+    <h3>🎮 Jeux</h3>
+    <p>Nos jeux arrivent bientôt.</p>
+
+    <h3>🎯 Missions</h3>
+    <p>Nos missions arrivent bientôt.</p>
+
+    <h3>🎁 Récompenses</h3>
+    <p>Nos récompenses arrivent bientôt.</p>
+
+    <button type="button" class="secondary" onclick="logout()">
+      Se déconnecter
+    </button>
+  </div>
+
+</main>
+
 <script>
-const SUPABASE_URL = "https://sejupsuytvbgkwdxqaxy.supabase.co";
-const SUPABASE_KEY = "sb_publishable_yithHBPZ3q30gBGTykebHg_W6w8LmYB";
+// CONFIGURATION SUPABASE
+const SUPABASE_URL =
+"https://sejupsuytvbgkwdxqaxy.supabase.co";
 
-const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  async function checkSession() {
-  const { data: { session } } = await client.auth.getSession();
+const SUPABASE_KEY =
+"sb_publishable_yithHBPZ3q30gBGTykebHg_W6w8LmYB";
 
-  if (session) {
-    document.getElementById("dashboard").style.display = "block";
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-    const { data: wallet } = await client
-      .from("wallets")
-      .select("points_balance")
-      .eq("user_id", session.user.id)
-      .single();
+// AFFICHAGE DES MESSAGES
+function message(text) {
+  document.getElementById("message").textContent = text;
+}
 
-    if (wallet) {
-      document.getElementById("balance").textContent =
-        wallet.points_balance + " points";
-    }
+// GESTION DES ESPACES
+function showDashboard() {
+  document.getElementById("authCard").style.display = "none";
+  document.getElementById("publicInfo").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+}
+
+function showLogin() {
+  document.getElementById("authCard").style.display = "block";
+  document.getElementById("publicInfo").style.display = "block";
+  document.getElementById("dashboard").style.display = "none";
+}
+
+// CHARGER LE SOLDE
+async function loadWallet(userId) {
+  const { data, error } = await client
+    .from("wallets")
+    .select("points_balance")
+    .eq("user_id", userId)
+    .single();
+
+  if (!error && data) {
+    document.getElementById("balance").textContent =
+      data.points_balance + " points";
+  } else {
+    document.getElementById("balance").textContent =
+      "0 points";
   }
 }
 
-checkSession();
-  async function googleLogin() {
+// VÉRIFIER LA SESSION
+async function checkSession() {
+  const { data: { session } } =
+    await client.auth.getSession();
+
+  if (session) {
+    showDashboard();
+    await loadWallet(session.user.id);
+  } else {
+    showLogin();
+  }
+}
+
+// INSCRIPTION
+async function signup() {
+  const email =
+    document.getElementById("email").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  if (!email || password.length < 8) {
+    message("Entre un e-mail valide et un mot de passe de 8 caractères minimum.");
+    return;
+  }
+
+  const { error } = await client.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      emailRedirectTo: window.location.origin
+    }
+  });
+
+  if (error) {
+    message(error.message);
+  } else {
+    message("Compte créé ! Vérifie ta boîte e-mail pour confirmer ton inscription.");
+  }
+}
+
+// CONNEXION
+async function login() {
+  const email =
+    document.getElementById("email").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  const { data, error } =
+    await client.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+  if (error) {
+    message(error.message);
+    return;
+  }
+
+  message("Connexion réussie !");
+  showDashboard();
+  await loadWallet(data.user.id);
+}
+
+// CONNEXION GOOGLE
+async function googleLogin() {
   const { error } = await client.auth.signInWithOAuth({
     provider: "google",
     options: {
@@ -191,116 +353,159 @@ checkSession();
     }
   });
 
-  if (error) message(error.message);
+  if (error) {
+    message(error.message);
+  }
 }
-  async function forgotPassword() {
-  const email = document.getElementById("email").value.trim();
+
+// MOT DE PASSE OUBLIÉ
+async function forgotPassword() {
+  const email =
+    document.getElementById("email").value.trim();
 
   if (!email) {
-    message("Entre ton adresse e-mail dans le champ ci-dessus.");
+    message("Entre ton adresse e-mail d'abord.");
     return;
   }
 
-  const { error } = await client.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin
-  });
+  const { error } =
+    await client.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin
+    });
 
-  if (error) message(error.message);
-  else message("Un lien de réinitialisation a été envoyé à ton e-mail.");
-}
-
-function message(text){
- document.getElementById("message").textContent = text;
-}
-
-async function signup(){
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
-
- if(!email || password.length < 8){
-  message("Entre un e-mail valide et un mot de passe de 8 caractères minimum.");
-  return;
- }
-
- const {error} = await client.auth.signUp({
-  email: email,
-  password: password,
-  options: {
-   emailRedirectTo: window.location.origin
+  if (error) {
+    message(error.message);
+  } else {
+    message("Un lien de réinitialisation a été envoyé à ton e-mail.");
   }
- });
-
- if(error) message(error.message);
- else message("Compte créé ! Vérifie ta boîte e-mail pour confirmer ton inscription.");
 }
 
- async function login(){
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
+// DÉCONNEXION
+async function logout() {
+  const { error } = await client.auth.signOut();
 
- const {data,error} = await client.auth.signInWithPassword({
-  email: email,
-  password: password
- });
-
- if(error) {
-  message(error.message);
- } else {
-  message("Connexion réussie ! Bienvenue sur NOVA AVENUE.");
-  document.getElementById("dashboard").style.display = "block";
-
-  const { data: wallet, error: walletError } = await client
-   .from("wallets")
-   .select("points_balance")
-   .eq("user_id", data.user.id)
-   .single();
-
-  if (!walletError && wallet) {
-   document.getElementById("balance").textContent =
-    wallet.points_balance + " points";
-   }
+  if (error) {
+    alert(error.message);
+    return;
   }
- }
-</script>
-  <button id="novaThemeToggle"
-style="position:fixed;top:15px;right:15px;
-width:42px;height:42px;border-radius:50%;
-border:1px solid #888;background:#333;
-color:white;font-size:20px;cursor:pointer;
-z-index:9999;padding:0;">
-🌙
-</button>
 
-<script>
-const themeButton = document.getElementById("novaThemeToggle");
+  showLogin();
+}
 
-function changeNovaTheme() {
-  const isLight = document.body.classList.contains("nova-light");
+// SUIVRE LES CHANGEMENTS DE CONNEXION
+client.auth.onAuthStateChange((event, session) => {
+  if (session) {
+    showDashboard();
+    loadWallet(session.user.id);
+  } else {
+    showLogin();
+  }
+});
 
+// THÈME JOUR / NUIT
+const themeButton =
+  document.getElementById("novaThemeToggle");
+
+function applyTheme(theme) {
   document.body.classList.remove("nova-light", "nova-dark");
-  document.body.classList.add(isLight ? "nova-dark" : "nova-light");
+  document.body.classList.add(
+    theme === "light" ? "nova-light" : "nova-dark"
+  );
 
-  localStorage.setItem("nova_theme", isLight ? "dark" : "light");
-  themeButton.textContent = isLight ? "☀️" : "🌙";
+  localStorage.setItem("nova_theme", theme);
+  themeButton.textContent =
+    theme === "light" ? "🌙" : "☀️";
 }
 
-themeButton.textContent =
-  document.body.classList.contains("nova-light") ? "🌙" : "☀️";
+const savedTheme =
+  localStorage.getItem("nova_theme") || "dark";
 
-themeButton.addEventListener("click", changeNovaTheme);
-/* Tableau de bord en mode jour */
-body.nova-light #dashboard,
-body.nova-light .card {
-  background: #f1f1f1 !important;
-  color: #111111 !important;
+applyTheme(savedTheme);
+
+themeButton.addEventListener("click", () => {
+  const isLight =
+    document.body.classList.contains("nova-light");
+
+  applyTheme(isLight ? "dark" : "light");
+});
+
+// PAYS : DÉTECTION ET CHOIX MANUEL
+function displayCountry(name) {
+  document.getElementById("novaCountry").textContent =
+    name || "Non détecté";
 }
 
-/* Tableau de bord en mode nuit */
-body.nova-dark #dashboard,
-body.nova-dark .card {
-  background: #171717 !important;
-  color: #ffffff !important;
+const countryNames = {
+  CM: "Cameroun",
+  FR: "France",
+  CI: "Côte d'Ivoire",
+  SN: "Sénégal",
+  BE: "Belgique",
+  CA: "Canada",
+  US: "États-Unis",
+  GB: "Royaume-Uni",
+  DE: "Allemagne",
+  PT: "Portugal"
+};
+
+const savedCountry =
+  localStorage.getItem("nova_country");
+
+if (savedCountry) {
+  document.getElementById("countrySelect").value =
+    savedCountry;
+
+  displayCountry(
+    localStorage.getItem("nova_country_name") ||
+    countryNames[savedCountry]
+  );
+} else {
+  detectCountry();
 }
+
+async function detectCountry() {
+  try {
+    const response = await fetch("https://ipapi.co/json/");
+    const data = await response.json();
+
+    if (data.country_code) {
+      const code = data.country_code;
+
+      localStorage.setItem("nova_country", code);
+      localStorage.setItem(
+        "nova_country_name",
+        data.country_name || countryNames[code] || code
+      );
+
+      document.getElementById("countrySelect").value =
+        countryNames[code] ? code : "";
+
+      displayCountry(
+        data.country_name || countryNames[code] || code
+      );
+    }
+  } catch (error) {
+    displayCountry("Non détecté");
+  }
+}
+
+document.getElementById("countrySelect")
+.addEventListener("change", function() {
+  if (this.value) {
+    const code = this.value;
+    const name = this.options[this.selectedIndex].text;
+
+    localStorage.setItem("nova_country", code);
+    localStorage.setItem("nova_country_name", name);
+
+    displayCountry(name);
+  }
+});
+
+// VÉRIFICATION AU DÉMARRAGE
+checkSession();
+
 </script>
+
 </body>
 </html>
