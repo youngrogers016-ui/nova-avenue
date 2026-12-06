@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -60,7 +60,9 @@ p{line-height:1.5;color:#d7deea}
 const SUPABASE_URL = "https://sejupsuytvbgkwdxqaxy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_yithHBPZ3q30gBGTykebHg_W6w8LmYB";
 
-const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);async function forgotPassword() {
+const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  
+  async function forgotPassword() {
   const email = document.getElementById("email").value.trim();
 
   if (!email) {
@@ -101,7 +103,7 @@ async function signup(){
  else message("Compte créé ! Vérifie ta boîte e-mail pour confirmer ton inscription.");
 }
 
-async function login(){
+ async function login(){
  const email = document.getElementById("email").value.trim();
  const password = document.getElementById("password").value;
 
@@ -110,12 +112,24 @@ async function login(){
   password: password
  });
 
- if(error) message(error.message);
- else {
+ if(error) {
+  message(error.message);
+ } else {
   message("Connexion réussie ! Bienvenue sur NOVA AVENUE.");
   document.getElementById("dashboard").style.display = "block";
-}
-}
+
+  const { data: wallet, error: walletError } = await client
+   .from("wallets")
+   .select("points_balance")
+   .eq("user_id", data.user.id)
+   .single();
+
+  if (!walletError && wallet) {
+   document.getElementById("balance").textContent =
+    wallet.points_balance + " points";
+   }
+  }
+ }
 </script>
 </body>
 </html>
