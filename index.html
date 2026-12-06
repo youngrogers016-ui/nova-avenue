@@ -32,6 +32,7 @@ p{line-height:1.5;color:#d7deea}
 <input id="password" type="password" placeholder="Mot de passe (8 caractères minimum)">
 <button onclick="signup()">Créer mon compte</button>
 <button class="secondary" onclick="login()">Se connecter</button>
+<button onclick="googleLogin()">Continuer avec Google</button>
 <p id="message"></p>
 </div>
 
@@ -61,7 +62,16 @@ const SUPABASE_URL = "https://sejupsuytvbgkwdxqaxy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_yithHBPZ3q30gBGTykebHg_W6w8LmYB";
 
 const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  
+  async function googleLogin() {
+  const { error } = await client.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: window.location.origin
+    }
+  });
+
+  if (error) message(error.message);
+}
   async function forgotPassword() {
   const email = document.getElementById("email").value.trim();
 
