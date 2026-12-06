@@ -38,8 +38,8 @@ p{line-height:1.5;color:#d7deea}
 </style>
   <style>
 body {
-  background: var(--nova-bg);
-  color: var(--nova-text);
+  background: var(--nova-bg) !important;
+  color: var(--nova-text) !important;
   transition: background 0.3s, color 0.3s;
 }
 
@@ -53,12 +53,32 @@ body.nova-dark {
   --nova-text: #ffffff;
 }
 
-.nova-theme-button {
-  padding: 12px;
-  margin: 5px;
-  border-radius: 10px;
-  border: 1px solid #888;
-  cursor: pointer;
+/* Mode jour : toutes les écritures en noir */
+body.nova-light,
+body.nova-light header,
+body.nova-light main,
+body.nova-light div,
+body.nova-light p,
+body.nova-light h1,
+body.nova-light h2,
+body.nova-light h3,
+body.nova-light label,
+body.nova-light a {
+  color: #111111 !important;
+}
+
+/* Mode nuit : toutes les écritures en blanc */
+body.nova-dark,
+body.nova-dark header,
+body.nova-dark main,
+body.nova-dark div,
+body.nova-dark p,
+body.nova-dark h1,
+body.nova-dark h2,
+body.nova-dark h3,
+body.nova-dark label,
+body.nova-dark a {
+  color: #ffffff !important;
 }
 </style>
 </head>
