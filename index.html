@@ -62,6 +62,26 @@ const SUPABASE_URL = "https://sejupsuytvbgkwdxqaxy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_yithHBPZ3q30gBGTykebHg_W6w8LmYB";
 
 const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  async function checkSession() {
+  const { data: { session } } = await client.auth.getSession();
+
+  if (session) {
+    document.getElementById("dashboard").style.display = "block";
+
+    const { data: wallet } = await client
+      .from("wallets")
+      .select("points_balance")
+      .eq("user_id", session.user.id)
+      .single();
+
+    if (wallet) {
+      document.getElementById("balance").textContent =
+        wallet.points_balance + " points";
+    }
+  }
+}
+
+checkSession();
   async function googleLogin() {
   const { error } = await client.auth.signInWithOAuth({
     provider: "google",
