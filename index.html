@@ -149,9 +149,7 @@ input,select {
   outline:none;
 }
 
-input:focus,select:focus {
-  border-color:var(--gold);
-}
+input:focus,select:focus { border-color:var(--gold); }
 
 label {
   display:block;
@@ -264,11 +262,22 @@ label {
   letter-spacing:1.5px;
 }
 
+.lux-wallet-balances {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:20px 0;
+}
+
+.lux-wallet-item {
+  min-width:0;
+}
+
 .lux-balance {
   color:#f2d99f;
-  font-size:35px;
+  font-size:27px;
   font-weight:800;
-  margin:15px 0;
+  margin:12px 0;
   overflow-wrap:anywhere;
 }
 
@@ -407,7 +416,7 @@ footer {
 
 @media(max-width:380px) {
   .logo { font-size:17px; }
-  .lux-balance { font-size:29px; }
+  .lux-balance { font-size:22px; }
   .lux-action { padding:14px 11px; }
 }
 </style>
@@ -417,7 +426,6 @@ footer {
 
 <header>
   <div class="logo">NOVA <span>AVENUE</span></div>
-
   <div class="header-actions">
     <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">☀</button>
     <button class="icon-btn hidden" onclick="logout()" id="logoutBtn">↪</button>
@@ -433,8 +441,6 @@ footer {
     <h1>Découvre l'expérience NOVA AVENUE</h1>
     <p>Un espace moderne pour découvrir des jeux, des missions et des récompenses.</p>
   </section>
-
-  <!-- INSCRIPTION -->
 
   <section class="panel">
     <div class="gold-label">Nouveau membre</div>
@@ -479,8 +485,6 @@ footer {
     <div class="message" id="signupMessage"></div>
   </section>
 
-  <!-- CONNEXION -->
-
   <section class="panel">
     <div class="gold-label">Espace membre</div>
     <h2>Se connecter</h2>
@@ -497,7 +501,6 @@ footer {
 
     <div class="message" id="loginMessage"></div>
   </section>
-
 </main>
 
 <!-- TABLEAU DE BORD -->
@@ -515,14 +518,24 @@ footer {
 
   <section class="lux-wallet">
     <div class="lux-wallet-label">✦ NOVA AVENUE WALLET</div>
-    <div class="lux-balance" id="balance">0 XAF</div>
+
+    <div class="lux-wallet-balances">
+      <div class="lux-wallet-item">
+        <div class="lux-balance" id="balance">0 point</div>
+        <div class="lux-wallet-label">POINTS DISPONIBLES</div>
+      </div>
+
+      <div class="lux-wallet-item">
+        <div class="lux-balance" id="xafBalance">0 XAF</div>
+        <div class="lux-wallet-label">SOLDE EN FCFA</div>
+      </div>
+    </div>
+
     <div class="lux-wallet-footer">
       <span>Solde disponible</span>
       <span>◆ PREMIUM</span>
     </div>
   </section>
-
-  <!-- ACCUEIL -->
 
   <section id="homeSection" class="lux-content">
 
@@ -572,14 +585,11 @@ footer {
 
   </section>
 
-  <!-- MISSIONS -->
-
   <section id="missionsSection" class="lux-content hidden">
     <div class="lux-heading">
       <h2>Mes missions</h2>
       <span>MISSIONS</span>
     </div>
-
     <div class="lux-banner">
       <div class="lux-action-icon">✦</div>
       <h2>Découvrir les missions</h2>
@@ -587,22 +597,17 @@ footer {
     </div>
   </section>
 
-  <!-- JEUX -->
-
   <section id="gamesSection" class="lux-content hidden">
     <div class="lux-heading">
       <h2>Univers des jeux</h2>
       <span>GAMING</span>
     </div>
-
     <div class="lux-banner">
       <div class="lux-action-icon">♟</div>
       <h2>Mes jeux</h2>
       <p>Les jeux partenaires seront ajoutés ici lorsqu'ils seront disponibles.</p>
     </div>
   </section>
-
-  <!-- PORTEFEUILLE -->
 
   <section id="walletSection" class="lux-content hidden">
     <div class="lux-heading">
@@ -611,7 +616,9 @@ footer {
     </div>
 
     <div class="lux-banner">
-      <div class="gold-label">SOLDE DISPONIBLE</div>
+      <div class="gold-label">MES POINTS</div>
+      <h2 id="walletPoints">0 point</h2>
+      <div class="gold-label">SOLDE DISPONIBLE EN XAF</div>
       <h2 id="walletBalance">0 XAF</h2>
       <p>Retrait minimum prévu : 1 000 XAF.</p>
       <p>Les retraits seront activés après l'intégration du système de paiement.</p>
@@ -623,22 +630,17 @@ footer {
     </div>
   </section>
 
-  <!-- PARRAINAGE -->
-
   <section id="referralSection" class="lux-content hidden">
     <div class="lux-heading">
       <h2>Mon parrainage</h2>
       <span>INVITATION</span>
     </div>
-
     <div class="lux-banner">
       <div class="lux-action-icon">♧</div>
       <h2>Invite tes amis</h2>
       <p>Ton lien personnel et tes récompenses de parrainage seront ajoutés ici.</p>
     </div>
   </section>
-
-  <!-- PARAMÈTRES -->
 
   <section class="lux-banner">
     <div class="gold-label">PERSONNALISATION</div>
@@ -647,33 +649,24 @@ footer {
     <button class="outline-btn" onclick="setTheme('light')">Mode clair et or</button>
     <button class="outline-btn" onclick="logout()">Se déconnecter</button>
   </section>
-
 </main>
 
-<!-- MENU DU BAS -->
-
 <nav class="lux-bottom-nav hidden" id="luxNav">
-
   <button class="active" onclick="showSection('homeSection',this)">
     <span>⌂</span>Accueil
   </button>
-
   <button onclick="showSection('missionsSection',this)">
     <span>✦</span>Missions
   </button>
-
   <button onclick="showSection('gamesSection',this)">
     <span>♟</span>Jeux
   </button>
-
   <button onclick="showSection('walletSection',this)">
     <span>◈</span>Solde
   </button>
-
   <button onclick="showSection('referralSection',this)">
     <span>♧</span>Inviter
   </button>
-
 </nav>
 
 <footer>NOVA AVENUE © 2026 — Tous droits réservés</footer>
@@ -692,7 +685,6 @@ const client = window.supabase.createClient(
 function setTheme(theme) {
   document.body.classList.toggle("light",theme === "light");
   localStorage.setItem("nova_theme",theme);
-
   document.getElementById("themeBtn").textContent =
     theme === "light" ? "☾" : "☀";
 }
@@ -708,7 +700,6 @@ setTheme(localStorage.getItem("nova_theme") || "dark");
 
 function saveCountry() {
   const select = document.getElementById("countrySelect");
-
   if (!select.value) return;
 
   localStorage.setItem("nova_country",select.value);
@@ -730,12 +721,10 @@ async function detectCountry() {
   try {
     const response = await fetch("https://ipapi.co/json/");
     if (!response.ok) return;
-
     const data = await response.json();
 
     if (data.country_code) {
       const code = data.country_code.toUpperCase();
-
       if ([...select.options].some(option => option.value === code)) {
         select.value = code;
         saveCountry();
@@ -787,7 +776,7 @@ async function signup() {
   message.textContent = "Veuillez patienter...";
 
   try {
-    const {data,error} = await client.auth.signUp({
+    const {error} = await client.auth.signUp({
       email,
       password,
       options: {
@@ -811,7 +800,6 @@ async function signup() {
       "Inscription envoyée ! Vérifie ta boîte e-mail pour confirmer ton compte.";
 
     document.getElementById("signupPassword").value = "";
-
   } catch(error) {
     message.textContent =
       "Une erreur est survenue. Réessaie dans quelques instants.";
@@ -857,8 +845,7 @@ async function googleLogin() {
   });
 
   if (error) {
-    document.getElementById("loginMessage").textContent =
-      error.message;
+    document.getElementById("loginMessage").textContent = error.message;
   }
 }
 
@@ -905,8 +892,6 @@ function showMemberArea(user) {
   loadWallet(user.id);
 }
 
-// AFFICHAGE CONNEXION
-
 function showAuthArea() {
   document.getElementById("authArea").classList.remove("hidden");
   document.getElementById("memberArea").classList.add("hidden");
@@ -918,29 +903,56 @@ function showAuthArea() {
 
 async function loadWallet(userId) {
   const balance = document.getElementById("balance");
+  const xafBalance = document.getElementById("xafBalance");
+  const walletPoints = document.getElementById("walletPoints");
   const walletBalance = document.getElementById("walletBalance");
 
   balance.textContent = "Chargement...";
+  xafBalance.textContent = "Chargement...";
+  walletPoints.textContent = "Chargement...";
   walletBalance.textContent = "Chargement...";
 
-  const {data,error} = await client
-    .from("wallets")
-    .select("points_balance")
-    .eq("user_id",userId)
-    .maybeSingle();
+  try {
+    const {data,error} = await client
+      .from("wallets")
+      .select("points_balance")
+      .eq("user_id",userId)
+      .maybeSingle();
 
-  if (error) {
+    if (error) throw error;
+
+    if (!data) {
+      balance.textContent = "0 point";
+      xafBalance.textContent = "0 XAF";
+      walletPoints.textContent = "0 point";
+      walletBalance.textContent = "0 XAF";
+      console.warn("Aucun portefeuille trouvé pour cet utilisateur.");
+      return;
+    }
+
+    const points = Number(data.points_balance ?? 0);
+    const pointsText =
+      points.toLocaleString("fr-FR") +
+      (points === 1 ? " point" : " points");
+
+    // Le taux XAF/point n'étant pas encore défini,
+    // seul un solde nul peut être affiché avec certitude.
+    const xafText = points === 0
+      ? "0 XAF"
+      : "À convertir";
+
+    balance.textContent = pointsText;
+    xafBalance.textContent = xafText;
+    walletPoints.textContent = pointsText;
+    walletBalance.textContent = xafText;
+
+  } catch(error) {
     console.error("Erreur portefeuille :",error);
     balance.textContent = "Indisponible";
+    xafBalance.textContent = "Indisponible";
+    walletPoints.textContent = "Indisponible";
     walletBalance.textContent = "Indisponible";
-    return;
   }
-
-  const amount = Number(data?.points_balance || 0);
-  const formatted = amount.toLocaleString("fr-FR") + " XAF";
-
-  balance.textContent = formatted;
-  walletBalance.textContent = formatted;
 }
 
 // NAVIGATION
@@ -956,7 +968,6 @@ function showSection(sectionId,button) {
 
   sections.forEach(id => {
     const section = document.getElementById(id);
-
     if (section) {
       section.classList.toggle("hidden",id !== sectionId);
     }
